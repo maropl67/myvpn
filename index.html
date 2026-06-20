@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPNDeals — Unlock Global Savings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+
+/* ==========================================================================
+   1. RESET & ROOT TOKENS
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Background surfaces ── */
+  --bg-void:          #070B18;
+  --bg-surface:       rgba(255,255,255,0.042);
+  --bg-surface-deep:  rgba(0,0,0,0.30);
+
+  /* ── Borders ── */
+  --bd-faint:  rgba(255,255,255,0.07);
+  --bd-mid:    rgba(255,255,255,0.11);
+  --bd-bright: rgba(255,255,255,0.20);
+
+  /* ── Text ── */
+  --tx-1: #F0F2FA;
+  --tx-2: #8A91AD;
+  --tx-3: #4A5168;
+
+  /* ── Brand palette ── */
+  --cyan:        #26C6D0;
+  --cyan-glow:   rgba(38,198,208,0.16);
+  --cyan-shadow: 0 4px 22px rgba(38,198,208,0.28);
+
+  --gold:        #E8A835;
+  --gold-glow:   rgba(232,168,53,0.13);
+  --gold-shadow: 0 4px 22px rgba(232,168,53,0.22);
+
+  --violet:        #7C5CE1;
+  --violet-glow:   rgba(124,92,225,0.15);
+  --violet-shadow: 0 4px 22px rgba(124,92,225,0.32);
+
+  --green:      #2ECC71;
+  --green-dim:  rgba(46,204,113,0.13);
+  --red:        #FF6B6B;
+  --red-dim:    rgba(255,107,107,0.12);
+  --amber:      #F39C12;
+
+  /* ── Shape ── */
+  --r-sm:   10px;
+  --r-md:   16px;
+  --r-lg:   22px;
+  --r-pill: 9999px;
+
+  /* ── Type ── */
+  --f-display: 'Space Grotesk', system-ui, sans-serif;
+  --f-body:    'Inter', system-ui, sans-serif;
+  --f-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+  /* ── Elevation ── */
+  --card-shadow: 0 8px 40px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.04) inset;
+
+  /* ── Motion ── */
+  --ease: 0.18s ease;
+}
+
+
+/* ==========================================================================
+   2. BACKGROUND — void navy + dual radial glows + globe-grid overlay
+   ========================================================================== */
+html { background: var(--bg-void); }
+
+body {
+  min-height: 100vh;
+  font-family: var(--f-body);
+  color: var(--tx-1);
+  background:
+    radial-gradient(ellipse 72% 48% at  8%  6%,  rgba(0,212,255,0.058)   0%, transparent 60%),
+    radial-gradient(ellipse 55% 44% at 94% 92%,  rgba(124,92,225,0.082)  0%, transparent 55%),
+    var(--bg-void);
+  overflow-x: hidden;
+}
+
+/* Signature element — equidistant grid evokes a radar / globe-map overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg,   transparent, transparent 39px, rgba(255,255,255,0.018) 40px),
+    repeating-linear-gradient(90deg,  transparent, transparent 39px, rgba(255,255,255,0.018) 40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+/* ==========================================================================
+   3. APP LAYOUT
+   ========================================================================== */
+.app {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 488px;
+  margin: 0 auto;
+  padding: 28px 16px 80px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+
+/* ==========================================================================
+   4. HEADER
+   ========================================================================== */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 9px;
+  font-family: var(--f-display);
+  font-size: 19px; font-weight: 700; letter-spacing: -0.4px;
+  color: var(--tx-1); text-decoration: none;
+}
+
+/* Globe pulses with a cyan aura — ambient energy, not distraction */
+.logo-globe {
+  font-size: 22px; display: inline-block;
+  animation: globeAura 3.5s ease-in-out infinite;
+}
+@keyframes globeAura {
+  0%,100% { filter: drop-shadow(0 0 3px rgba(38,198,208,0.40)); }
+  50%     { filter: drop-shadow(0 0 11px rgba(38,198,208,0.90)); }
+}
+.logo-accent { color: var(--cyan); }
+
+/* Deal counter pill */
+.counter {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--f-mono); font-size: 11.5px;
+  color: var(--tx-2);
+  background: var(--bg-surface);
+  border: 1px solid var(--bd-faint);
+  border-radius: var(--r-pill);
+  padding: 5px 13px;
+  user-select: none;
+}
+.counter-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan); flex-shrink: 0;
+}
+.counter-n {
+  color: var(--cyan); font-weight: 500;
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), color 0.2s;
+}
+.counter-n.pop { transform: scale(1.55); color: var(--green); }
+
+
+/* ==========================================================================
+   5. VPN STATUS BAR
+   ========================================================================== */
+.vpn-bar {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-surface-deep);
+  border: 1px solid var(--bd-faint);
+  border-radius: var(--r-pill);
+  padding: 10px 16px;
+  font-family: var(--f-mono); font-size: 12.5px;
+  transition: border-color 0.35s, background 0.35s;
+}
+.vpn-bar.s-connected {
+  border-color: rgba(46,204,113,0.32);
+  background: rgba(46,204,113,0.04);
+}
+.vpn-bar.s-connecting { border-color: rgba(243,156,18,0.30); }
+.vpn-bar.s-error      { border-color: rgba(255,107,107,0.30); }
+
+/* Pulse dot */
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--tx-3); flex-shrink: 0;
+  transition: background 0.3s;
+}
+.dot.d-ready      { background: var(--amber); }
+.dot.d-connecting { background: var(--amber);
+  animation: blink 0.85s ease-in-out infinite; }
+.dot.d-connected  { background: var(--green);
+  animation: pulse 2.2s ease-in-out infinite; }
+.dot.d-error      { background: var(--red); }
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0   rgba(46,204,113,0.7); }
+  50%     { box-shadow: 0 0 0 7px rgba(46,204,113,0.0); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; } 50% { opacity: 0.28; }
+}
+
+.bar-flag  { font-size: 17px; line-height: 1; flex-shrink: 0; }
+.bar-label {
+  flex: 1; color: var(--tx-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color 0.3s;
+}
+.vpn-bar.s-connected .bar-label { color: var(--tx-1); }
+
+.bar-chip {
+  font-size: 9.5px; font-weight: 500; letter-spacing: 0.09em;
+  padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid;
+  flex-shrink: 0; transition: color 0.3s, border-color 0.3s;
+}
+.chip-idle       { color: var(--tx-3);   border-color: var(--tx-3);   }
+.chip-ready      { color: var(--amber);  border-color: var(--amber);  }
+.chip-connecting { color: var(--amber);  border-color: var(--amber);  }
+.chip-connected  { color: var(--green);  border-color: var(--green);  }
+.chip-error      { color: var(--red);    border-color: var(--red);    }
+
+
+/* ==========================================================================
+   6. GLASS CARD — shared surface
+   ========================================================================== */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--bd-faint);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+
+/* ==========================================================================
+   7. FORM CARD
+   ========================================================================== */
+.form-title {
+  font-family: var(--f-display);
+  font-size: 21px; font-weight: 700; letter-spacing: -0.4px;
+  line-height: 1.2; margin-bottom: 7px;
+}
+.form-sub {
+  font-size: 13.5px; color: var(--tx-2); line-height: 1.65;
+  margin-bottom: 22px;
+}
+
+.field { margin-bottom: 15px; }
+.label {
+  display: block;
+  font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--tx-2); margin-bottom: 7px;
+}
+
+/* Shared control styling */
+.input, .select {
+  width: 100%;
+  background: var(--bg-surface-deep);
+  border: 1px solid var(--bd-faint);
+  border-radius: var(--r-sm);
+  color: var(--tx-1);
+  font-family: var(--f-body);
+  font-size: 16px;   /* 16px prevents iOS tap-zoom */
+  padding: 12px 14px;
+  outline: none;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.input::placeholder { color: var(--tx-3); }
+.input:focus, .select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(38,198,208,0.14);
+}
+.input:disabled, .select:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Select chevron wrapper */
+.sel-wrap { position: relative; }
+.sel-wrap::after {
+  content: '▾';
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 13px; color: var(--tx-2); pointer-events: none;
+}
+.select option { background: #111827; color: var(--tx-1); }
+
+/* ── Connect CTA button ── */
+.btn-connect {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; margin-top: 10px;
+  padding: 15px 20px; border: none; border-radius: var(--r-sm);
+  background: linear-gradient(135deg, var(--cyan) 0%, #1A9EA7 100%);
+  color: #050A14;
+  font-family: var(--f-display); font-size: 15px; font-weight: 600;
+  cursor: pointer; user-select: none;
+  box-shadow: var(--cyan-shadow);
+  transition: opacity var(--ease), transform var(--ease), box-shadow var(--ease);
+  position: relative; overflow: hidden;
+}
+.btn-connect:hover:not(:disabled) {
+  opacity: 0.91; transform: translateY(-1px);
+  box-shadow: 0 7px 30px rgba(38,198,208,0.42);
+}
+.btn-connect:active:not(:disabled) { transform: translateY(0); }
+.btn-connect:disabled { cursor: not-allowed; opacity: 0.65; }
+
+/* Loading: icon hides, spinner appears */
+.btn-connect.loading .btn-ico { display: none; }
+.btn-connect.loading::before {
+  content: '';
+  width: 16px; height: 16px;
+  border: 2px solid rgba(5,10,20,0.28); border-top-color: #050A14;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* ==========================================================================
+   8. ERROR BAR
+   ========================================================================== */
+.error-bar {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--red-dim);
+  border: 1px solid rgba(255,107,107,0.24);
+  border-radius: var(--r-sm);
+  padding: 12px 15px;
+  font-size: 13.5px; color: #FF9090; line-height: 1.5;
+}
+.error-ico { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+
+/* ==========================================================================
+   9. DEAL CARD — spring entrance + scanline radar sweep
+   ========================================================================== */
+.deal-card {
+  position: relative; overflow: hidden;
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+/* Gold shimmer border when premium deal is shown */
+.deal-card.premium {
+  border-color: rgba(232,168,53,0.32);
+  box-shadow: 0 0 48px rgba(232,168,53,0.07), var(--card-shadow);
+}
+
+/* Spring entrance */
+.deal-card.reveal {
+  animation: springIn 0.48s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes springIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.968); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);      }
+}
+
+/* Scanline sweep — signature reveal: cyan radar ping descends over card */
+.deal-card.reveal::after {
+  content: '';
+  position: absolute; left: 0; right: 0; height: 70px;
+  background: linear-gradient(180deg, transparent, rgba(38,198,208,0.09), transparent);
+  top: -70px;
+  animation: sweep 0.88s cubic-bezier(0.4,0,0.6,1) 0.05s both;
+  pointer-events: none;
+}
+@keyframes sweep {
+  from { top: -70px; }
+  to   { top: 115%;  }
+}
+
+.deal-meta {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.tier-chip {
+  font-family: var(--f-mono); font-size: 9.5px; font-weight: 500;
+  letter-spacing: 0.10em;
+  padding: 3px 9px; border-radius: var(--r-pill); border: 1px solid;
+  white-space: nowrap;
+  color: var(--cyan); border-color: rgba(38,198,208,0.40);
+}
+.tier-chip.premium {
+  color: var(--gold); border-color: rgba(232,168,53,0.45);
+  background: rgba(232,168,53,0.08);
+}
+.deal-cat  { font-size: 13px; color: var(--tx-2); }
+.deal-from { margin-left: auto; font-family: var(--f-mono); font-size: 11px; color: var(--tx-3); }
+
+.deal-title {
+  font-family: var(--f-display);
+  font-size: 18px; font-weight: 600; letter-spacing: -0.25px;
+  line-height: 1.35; margin-bottom: 10px;
+}
+.deal-desc {
+  font-size: 13.5px; color: var(--tx-2);
+  line-height: 1.65; margin-bottom: 20px;
+}
+
+.deal-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 14px;
+}
+.savings-block { display: flex; flex-direction: column; gap: 2px; }
+.savings-lbl {
+  font-family: var(--f-mono); font-size: 9.5px;
+  text-transform: uppercase; letter-spacing: 0.09em; color: var(--tx-3);
+}
+.savings-val {
+  font-family: var(--f-display);
+  font-size: 19px; font-weight: 700; letter-spacing: -0.3px; color: var(--gold);
+}
+.btn-claim {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 18px;
+  background: var(--gold-glow);
+  border: 1px solid rgba(232,168,53,0.32); border-radius: var(--r-sm);
+  color: var(--gold);
+  font-family: var(--f-display); font-size: 13.5px; font-weight: 600;
+  text-decoration: none; white-space: nowrap;
+  transition: background var(--ease), transform var(--ease), border-color var(--ease);
+}
+.btn-claim:hover {
+  background: rgba(232,168,53,0.20);
+  border-color: rgba(232,168,53,0.50);
+  transform: translateX(2px);
+}
+
+
+/* ==========================================================================
+   10. UPGRADE CARD
+   ========================================================================== */
+.upgrade-card {
+  display: flex; align-items: center; gap: 15px;
+  border-color: rgba(124,92,225,0.22);
+  background: linear-gradient(135deg,
+    rgba(124,92,225,0.07) 0%,
+    rgba(38,198,208,0.025) 100%
+  );
+}
+.upgrade-crown { font-size: 30px; flex-shrink: 0; line-height: 1; }
+.upgrade-copy  { flex: 1; min-width: 0; }
+.upgrade-copy h4 {
+  font-family: var(--f-display); font-size: 14.5px; font-weight: 600;
+  margin-bottom: 3px;
+}
+.upgrade-copy p { font-size: 12.5px; color: var(--tx-2); line-height: 1.55; }
+
+.btn-upgrade {
+  flex-shrink: 0;
+  padding: 11px 17px; border: none; border-radius: var(--r-sm);
+  background: linear-gradient(135deg, var(--violet) 0%, #5947c4 100%);
+  color: #fff;
+  font-family: var(--f-display); font-size: 13.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: var(--violet-shadow);
+  transition: opacity var(--ease), transform var(--ease),
+              box-shadow var(--ease), background 0.35s, color 0.35s;
+}
+.btn-upgrade:hover:not(:disabled) {
+  opacity: 0.88; transform: translateY(-1px);
+  box-shadow: 0 7px 30px rgba(124,92,225,0.45);
+}
+.btn-upgrade:disabled { cursor: default; }
+
+/* Confirmed-premium state */
+.btn-upgrade.active {
+  background: var(--green-dim);
+  color: var(--green);
+  border: 1px solid rgba(46,204,113,0.30);
+  box-shadow: none; opacity: 1;
+}
+.btn-upgrade.active:hover { transform: none; box-shadow: none; }
+
+
+/* ==========================================================================
+   11. UTILITY
+   ========================================================================== */
+[hidden] { display: none !important; }
+
+/* keyboard focus rings */
+a:focus-visible, button:focus-visible,
+.input:focus-visible, .select:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 480px) {
+  .app          { padding: 16px 12px 60px; }
+  .card         { padding: 18px; }
+  .deal-footer  { flex-direction: column; align-items: flex-start; }
+  .btn-claim    { width: 100%; justify-content: center; }
+  .upgrade-card { flex-wrap: wrap; }
+  .btn-upgrade  { width: 100%; text-align: center; }
+}
+
+/* ==========================================================================
+   13. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+<main class="app">
+
+  <!-- ── Header ───────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <a class="logo" href="#" aria-label="VPNDeals home">
+      <span class="logo-globe" aria-hidden="true">🌐</span>
+      <span>VPN<span class="logo-accent">Deals</span></span>
+    </a>
+    <div class="counter" title="Total deals unlocked across sessions" aria-label="Deals unlocked">
+      <span class="counter-dot" aria-hidden="true"></span>
+      <span class="counter-n" id="js-count">0</span>
+      <span>deals unlocked</span>
+    </div>
+  </header>
+
+  <!-- ── VPN Status Bar ────────────────────────────────────────────────────── -->
+  <div class="vpn-bar" id="js-bar"
+       role="status" aria-live="polite" aria-label="VPN connection status">
+    <div  class="dot d-idle"  id="js-dot"  aria-hidden="true"></div>
+    <span class="bar-flag"    id="js-flag" aria-hidden="true">🇺🇸</span>
+    <span class="bar-label"   id="js-lbl">United States — pick a category to start</span>
+    <span class="bar-chip chip-idle" id="js-chip" aria-label="Status">IDLE</span>
+  </div>
+
+  <!-- ── Form Card ─────────────────────────────────────────────────────────── -->
+  <div class="card">
+    <h1 class="form-title">Unlock Regional Deals</h1>
+    <p  class="form-sub">
+      Route through any country's VPN server to surface exclusive local deals
+      on shopping, travel, freelance work, and crypto.
+    </p>
+
+    <div class="field">
+      <label class="label" for="js-email">Email address</label>
+      <input class="input" type="email" id="js-email"
+             placeholder="you@example.com"
+             autocomplete="email" inputmode="email" />
+    </div>
+
+    <div class="field">
+      <label class="label" for="js-country">VPN server location</label>
+      <div class="sel-wrap">
+        <select class="select" id="js-country" aria-label="Select country">
+          <option value="US">🇺🇸  United States</option>
+          <option value="UK">🇬🇧  United Kingdom</option>
+          <option value="CA">🇨🇦  Canada</option>
+          <option value="AU">🇦🇺  Australia</option>
+          <option value="DE">🇩🇪  Germany</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="js-interest">Deal category</label>
+      <div class="sel-wrap">
+        <select class="select" id="js-interest" aria-label="Select category">
+          <option value="shopping">🛍️  Shopping</option>
+          <option value="travel">✈️  Travel</option>
+          <option value="freelance">💼  Freelance</option>
+          <option value="crypto">₿  Crypto</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-connect" id="js-connect" type="button">
+      <span class="btn-ico" aria-hidden="true">🔒</span>
+      <span class="btn-txt">Connect &amp; Get Deal</span>
+    </button>
+  </div>
+
+  <!-- ── Error bar (hidden by default) ───────────────────────────────────── -->
+  <div class="error-bar" id="js-err"
+       hidden role="alert" aria-live="assertive">
+    <span class="error-ico" aria-hidden="true">⚠️</span>
+    <span id="js-err-txt">Something went wrong.</span>
+  </div>
+
+  <!-- ── Deal result card (hidden until first successful response) ─────────── -->
+  <div class="card deal-card" id="js-deal"
+       hidden aria-live="polite" aria-label="Deal result">
+    <div class="deal-meta">
+      <span class="tier-chip" id="js-tier">FREE</span>
+      <span class="deal-cat"  id="js-cat"></span>
+      <span class="deal-from" id="js-from" aria-label="Country"></span>
+    </div>
+    <h2 class="deal-title" id="js-dtitle"></h2>
+    <p  class="deal-desc"  id="js-ddesc"></p>
+    <div class="deal-footer">
+      <div class="savings-block" aria-label="Potential savings">
+        <span class="savings-lbl">You save</span>
+        <span class="savings-val" id="js-savings"></span>
+      </div>
+      <a class="btn-claim" id="js-link"
+         href="#" target="_blank" rel="noopener noreferrer"
+         aria-label="Claim this deal (opens in new tab)">
+        Claim Deal →
+      </a>
+    </div>
+  </div>
+
+  <!-- ── Upgrade card (shown after first deal if not premium) ─────────────── -->
+  <div class="card upgrade-card" id="js-upgrade"
+       hidden aria-label="Premium upgrade offer">
+    <span class="upgrade-crown" aria-hidden="true">👑</span>
+    <div class="upgrade-copy">
+      <h4>Unlock Premium Deals</h4>
+      <p>Premium members get 2–5× better savings in every country and category.</p>
+    </div>
+    <button class="btn-upgrade" id="js-upbtn" type="button">
+      Upgrade · $3.99/mo
+    </button>
+  </div>
+
+</main>
+
+<script>
+/* ============================================================================
+   CONFIG — swap in your deployed Cloudflare Worker URL
+   ============================================================================ */
+const API_URL = 'https://myvpn.maroluv755.workers.dev';
+
+
+// ─── STRIPE CONFIGURATION ──────────────────────────────────────────────────
+// Add your Stripe publishable key here (get from Stripe Dashboard)
+const STRIPE_PUBLISHABLE_KEY = 'pk_test_51TPKEnF7bTeVIG59vD2KyOczD7MK4OM9U6IsZo881osXaVRDBMirI0qQHFDcOI5vGiNhOj7YJo948dQqag25lXHz00c4W5x179';
+
+// ─── STATE ──────────────────────────────────────────────────────────────────
+const state = {
+  email: '',
+  isPremium: false,
+  country: 'US',
+  interest: 'shopping'
+};
+
+
+/* ============================================================================
+   LOOKUP TABLES
+   ============================================================================ */
+const FLAGS = {
+  US:'🇺🇸', UK:'🇬🇧', CA:'🇨🇦', AU:'🇦🇺', DE:'🇩🇪'
+};
+const CNAMES = {
+  US:'United States', UK:'United Kingdom',
+  CA:'Canada',        AU:'Australia',      DE:'Germany'
+};
+const CATS = {
+  shopping:'🛍️ Shopping',
+  travel:  '✈️ Travel',
+  freelance:'💼 Freelance',
+  crypto:  '₿ Crypto'
+};
+
+
+/* ============================================================================
+   APP STATE
+   ============================================================================ */
+const state = {
+  email:     '',
+  isPremium: false,
+  // Persist deal count across page loads
+  count: parseInt(localStorage.getItem('vpndeals_n') || '0', 10)
+};
+
+
+/* ============================================================================
+   DOM ELEMENT REFERENCES  (looked up once on boot)
+   ============================================================================ */
+const $ = id => document.getElementById(id);
+const E = {
+  email:   $('js-email'),
+  country: $('js-country'),
+  interest:$('js-interest'),
+  connect: $('js-connect'),
+
+  errBar:  $('js-err'),
+  errTxt:  $('js-err-txt'),
+
+  deal:    $('js-deal'),
+  tier:    $('js-tier'),
+  cat:     $('js-cat'),
+  from:    $('js-from'),
+  dtitle:  $('js-dtitle'),
+  ddesc:   $('js-ddesc'),
+  savings: $('js-savings'),
+  link:    $('js-link'),
+
+  upgrade: $('js-upgrade'),
+  upbtn:   $('js-upbtn'),
+
+  bar:     $('js-bar'),
+  dot:     $('js-dot'),
+  flag:    $('js-flag'),
+  lbl:     $('js-lbl'),
+  chip:    $('js-chip'),
+
+  count:   $('js-count')
+};
+
+
+/* ============================================================================
+   VPN STATUS BAR
+   ============================================================================ */
+
+/** All visual variants of the status bar, keyed by mode string */
+const STATUS_CFG = {
+  idle: {
+    bar:'', dot:'d-idle', chip:'chip-idle', chipTxt:'IDLE',
+    lbl: c => `${CNAMES[c]||c} — pick a category to start`
+  },
+  ready: {
+    bar:'', dot:'d-ready', chip:'chip-ready', chipTxt:'READY',
+    lbl: c => `${CNAMES[c]||c} — server ready`
+  },
+  connecting: {
+    bar:'s-connecting', dot:'d-connecting', chip:'chip-connecting', chipTxt:'CONNECTING',
+    lbl: c => `Connecting to ${CNAMES[c]||c}…`
+  },
+  connected: {
+    bar:'s-connected', dot:'d-connected', chip:'chip-connected', chipTxt:'CONNECTED',
+    lbl: c => CNAMES[c] || c
+  },
+  error: {
+    bar:'s-error', dot:'d-error', chip:'chip-error', chipTxt:'ERROR',
+    lbl: () => 'Connection failed — check your network'
+  }
+};
+
+function setStatus(mode) {
+  const c   = E.country.value;
+  const cfg = STATUS_CFG[mode] || STATUS_CFG.idle;
+
+  E.flag.textContent = FLAGS[c] || '🌐';
+  E.lbl.textContent  = cfg.lbl(c);
+
+  E.bar.className    = `vpn-bar${cfg.bar ? ' '+cfg.bar : ''}`;
+  E.dot.className    = `dot ${cfg.dot}`;
+  E.chip.className   = `bar-chip ${cfg.chip}`;
+  E.chip.textContent = cfg.chipTxt;
+}
+
+
+/* ============================================================================
+   DEAL COUNTER
+   ============================================================================ */
+function renderCount() {
+  E.count.textContent = state.count;
+}
+
+function bumpCount() {
+  state.count++;
+  localStorage.setItem('vpndeals_n', String(state.count));
+  E.count.textContent = state.count;
+
+  // Springy pop animation via class toggle
+  E.count.classList.add('pop');
+  setTimeout(() => E.count.classList.remove('pop'), 380);
+}
+
+
+/* ============================================================================
+   LOADING STATE — disables form controls, shows spinner in CTA
+   ============================================================================ */
+function setLoading(on) {
+  const btn = E.connect;
+  if (on) {
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.querySelector('.btn-txt').textContent = 'Connecting…';
+    [E.email, E.country, E.interest].forEach(el => { el.disabled = true; });
+  } else {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btn.querySelector('.btn-txt').textContent = 'Connect & Get Deal';
+    [E.email, E.country, E.interest].forEach(el => { el.disabled = false; });
+  }
+}
+
+
+/* ============================================================================
+   ERROR DISPLAY
+   ============================================================================ */
+function showErr(msg) {
+  E.errTxt.textContent = msg;
+  E.errBar.hidden = false;
+}
+function clearErr() { E.errBar.hidden = true; }
+
+
+/* ============================================================================
+   DEAL CARD RENDERER
+   ============================================================================ */
+function renderDeal(deal, isPremium, country, interest) {
+  // Populate text content
+  E.tier.textContent   = isPremium ? '👑 PREMIUM' : '◈ FREE';
+  E.tier.className     = `tier-chip${isPremium ? ' premium' : ''}`;
+  E.cat.textContent    = CATS[interest]  || interest;
+  E.from.textContent   = `${FLAGS[country]||''} ${CNAMES[country]||country}`;
+  E.dtitle.textContent = deal.title       || 'Deal unlocked';
+  E.ddesc.textContent  = deal.description || '';
+  E.savings.textContent= deal.savings     || '—';
+  E.link.href          = deal.link        || '#';
+
+  // Premium border glow
+  E.deal.classList.toggle('premium', isPremium);
+
+  // Reveal with spring + scanline: remove → reflow → re-add to retrigger both
+  E.deal.hidden = false;
+  E.deal.classList.remove('reveal');
+  void E.deal.offsetWidth;      // flush browser animation queue
+  E.deal.classList.add('reveal');
+
+  // Scroll into view on small screens
+  setTimeout(() =>
+    E.deal.scrollIntoView({ behavior: 'smooth', block: 'nearest' }),
+  90);
+}
+
+
+/* ============================================================================
+   VALIDATION
+   ============================================================================ */
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+
+/* ============================================================================
+   API CALL: POST /get-deal
+   Upserts the user record and returns the matching deal.
+   Falls back gracefully when Turso DB is unavailable (worker still returns a deal).
+   ============================================================================ */
+async function connectAndGetDeal() {
+
+  // Guard: developer hasn't set their Worker URL yet
+  if (API_URL.includes('https://myvpn.maroluv755.workers.dev/')) {
+    showErr(
+      '⚙️ API_URL not configured. ' +
+      'Edit the API_URL constant at the top of the <script> tag.'
+    );
+    return;
+  }
+
+  const email    = E.email.value.trim();
+  const country  = E.country.value;
+  const interest = E.interest.value;
+
+  // Client-side validation
+  if (!email) {
+    showErr('Enter your email address to continue.');
+    E.email.focus(); return;
+  }
+  if (!isValidEmail(email)) {
+    showErr('Enter a valid email address, e.g. you@example.com.');
+    E.email.focus(); return;
+  }
+
+  // Persist email so the upgrade call knows who to promote
+  state.email = email;
+
+  clearErr();
+  setLoading(true);
+  setStatus('connecting');
+
+  try {
+    const res = await fetch(`${API_URL}/get-deal`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email,
+        country,
+        interest,
+        premium: state.isPremium
+      })
+    });
+
+    // Always parse JSON; the Worker returns JSON even on error
+    let data;
+    try { data = await res.json(); }
+    catch { throw new Error(`Server returned an unreadable response (HTTP ${res.status}).`); }
+
+    if (!res.ok) {
+      throw new Error(data.error || `Server error ${res.status}.`);
+    }
+
+    // Server is source-of-truth for premium flag
+    if (data.user?.premium === true || data.user?.premium === 1) {
+      state.isPremium = true;
+    }
+
+    // Success path
+    bumpCount();
+    setStatus('connected');
+    renderDeal(data.deal, state.isPremium, country, interest);
+
+    // Show upgrade prompt only once, while user is on free tier
+    E.upgrade.hidden = state.isPremium;
+
+    // Log DB fallback to console (non-blocking; deal still returned)
+    if (data.dbStatus && data.dbStatus !== 'ok') {
+      console.warn('[VPNDeals] DB unavailable, serving static deal:', data.dbStatus);
+    }
+
+  } catch (err) {
+    setStatus('error');
+    const msg = (err.message || '').includes('Failed to fetch')
+      ? 'Cannot reach the API. Check your network, or confirm the Worker is deployed.'
+      : (err.message || 'An unexpected error occurred.');
+    showErr(msg);
+
+  } finally {
+    setLoading(false);
+  }
+}
+
+
+/* ============================================================================
+   API CALL: POST /upgrade
+   Marks the user premium on the server, then re-fetches a premium deal.
+   ============================================================================ */
+// ─── UPGRADE TO PREMIUM ────────────────────────────────────────────────────
+/**
+ * Starts the Stripe Checkout flow for premium upgrade.
+ * Supports: Card, Bank Transfer (ACH/SEPA/Bacs), and Crypto (USDC)
+ */
+async function upgradeToPremium() {
+  // Get the email from the input field
+  const emailInput = document.getElementById('email');
+  const email = emailInput ? emailInput.value.trim() : state.email;
+
+  if (!email) {
+    showErr('Please enter your email first.');
+    if (emailInput) emailInput.focus();
+    return;
+  }
+
+  const btn = document.getElementById('upgradeBtn');
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Processing...';
+  clearErr();
+
+  try {
+    // Call your worker to create a Stripe Checkout session
+    const response = await fetch(`${API_URL}/create-checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        success_url: window.location.href + '?success=true&session_id={CHECKOUT_SESSION_ID}',
+        cancel_url: window.location.href + '?canceled=true'
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Payment setup failed.');
+    }
+
+    // Initialize Stripe with publishable key
+    const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+    
+    // Redirect to Stripe Checkout
+    const result = await stripe.redirectToCheckout({ sessionId: data.id });
+
+    if (result.error) {
+      throw new Error(result.error.message);
+    }
+
+  } catch (err) {
+    showErr('Payment error: ' + err.message);
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+
+
+/* ============================================================================
+   EVENT WIRING
+   ============================================================================ */
+
+// Update status bar whenever the country picker changes
+E.country.addEventListener('change', () => {
+  // Don't override an established "connected" state
+  if (!E.bar.classList.contains('s-connected')) {
+    setStatus('ready');
+  } else {
+    // Already connected — update flag + label to new country
+    setStatus('connected');
+  }
+});
+
+// Also refresh when interest changes (label stays correct if already connected)
+E.interest.addEventListener('change', () => {
+  if (E.bar.classList.contains('s-connected')) setStatus('connected');
+});
+
+// Main CTA
+E.connect.addEventListener('click', connectAndGetDeal);
+
+// Upgrade button
+E.upbtn.addEventListener('click', upgradeToPremium);
+
+// Allow Enter from the email field
+E.email.addEventListener('keydown', e => {
+  if (e.key === 'Enter') connectAndGetDeal();
+});
+
+
+/* ============================================================================
+   INIT
+   ============================================================================ */
+(function init() {
+  renderCount();   // restore persisted counter
+  setStatus('idle'); // set status bar to default (US, IDLE)
+
+  // ─── CHECK PAYMENT SUCCESS ──────────────────────────────────────────────
+  // This runs when the page loads and checks if user just completed payment
+  const urlParams = new URLSearchParams(window.location.search);
+  const success = urlParams.get('success');
+  const sessionId = urlParams.get('session_id');
+
+  // If payment was successful
+  if (success === 'true' && sessionId) {
+    // Get the email from localStorage or the input field
+    const emailInput = document.getElementById('email');
+    const email = localStorage.getItem('vpndeals_email') || (emailInput ? emailInput.value.trim() : null);
+    
+    if (email) {
+      // Show processing message
+      showMessage('🎉 Payment successful! Activating premium...', 'success');
+      
+      // Call the upgrade endpoint to activate premium
+      fetch(`${API_URL}/upgrade`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          // Save premium status in localStorage
+          localStorage.setItem('vpndeals_premium_email', email);
+          localStorage.setItem('vpndeals_premium', 'true');
+          state.isPremium = true;
+          
+          // Update the upgrade button
+          const upgradeBtn = document.getElementById('upgradeBtn');
+          if (upgradeBtn) {
+            upgradeBtn.textContent = '⭐ Premium Active';
+            upgradeBtn.disabled = true;
+          }
+          
+          // Add premium badge to the deal display
+          const dealDisplay = document.getElementById('dealDisplay');
+          if (dealDisplay) {
+            // Check if badge already exists
+            if (!dealDisplay.querySelector('.premium-badge')) {
+              const badge = document.createElement('div');
+              badge.className = 'premium-badge';
+              badge.style.cssText = 'background:#00b894;color:white;padding:10px 15px;border-radius:8px;margin-bottom:15px;font-weight:600;';
+              badge.textContent = '⭐ Premium Activated! Enjoy 2-5x better deals.';
+              dealDisplay.prepend(badge);
+            }
+          }
+          
+          showMessage('✅ Premium activated successfully!', 'success');
+        } else {
+          showMessage('⚠️ Premium activation failed. Please try again.', 'error');
+        }
+      })
+      .catch(() => {
+        // Fallback: even if database fails, save premium in localStorage
+        localStorage.setItem('vpndeals_premium_email', email);
+        localStorage.setItem('vpndeals_premium', 'true');
+        state.isPremium = true;
+        
+        const upgradeBtn = document.getElementById('upgradeBtn');
+        if (upgradeBtn) {
+          upgradeBtn.textContent = '⭐ Premium Active';
+          upgradeBtn.disabled = true;
+        }
+        
+        showMessage('✅ Premium activated (offline mode).', 'success');
+      })
+      .finally(() => {
+        // Clean the URL (remove ?success=true&session_id=xxx)
+        window.history.replaceState({}, document.title, window.location.pathname);
+      });
+    }
+  }
+
+  // If payment was canceled
+  if (urlParams.get('canceled') === 'true') {
+    showMessage('Payment was canceled. You can try again anytime.', 'error');
+    // Clean the URL
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+
+  // ─── CHECK EXISTING PREMIUM STATUS ─────────────────────────────────────
+  // If user already has premium saved in localStorage, restore it
+  const savedPremiumEmail = localStorage.getItem('vpndeals_premium_email');
+  const savedPremium = localStorage.getItem('vpndeals_premium');
+  
+  if (savedPremium === 'true' && savedPremiumEmail) {
+    state.isPremium = true;
+    // Update the upgrade button
+    const upgradeBtn = document.getElementById('upgradeBtn');
+    if (upgradeBtn) {
+      upgradeBtn.textContent = '⭐ Premium Active';
+      upgradeBtn.disabled = true;
+    }
+    // Pre-fill the email if it matches
+    const emailInput = document.getElementById('email');
+    if (emailInput && !emailInput.value) {
+      emailInput.value = savedPremiumEmail;
+    }
+  }
+})();
+</script>
+</body>
+</html>
